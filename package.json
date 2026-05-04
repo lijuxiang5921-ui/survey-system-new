@@ -1,0 +1,16 @@
+{
+  "name": "yanhe-survey-render-safe",
+  "version": "1.0.0",
+  "description": "言和客服组织调研系统 - Render稳定版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "xlsx": "^0.18.5"
+  }
+}

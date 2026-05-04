@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>调研后台｜数据分析</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Survey Admin</p>
+      <h1>调研后台｜数据分析</h1>
+      <p class="sub">查看填报数据、筛选问题、导出Excel。</p>
+    </div>
+    <a class="linkbtn" href="/">返回前台</a>
+  </header>
+
+  <section class="cards" id="summary"></section>
+
+  <div class="toolbar">
+    <select id="table">
+      <option value="job-survey">岗位调研</option>
+      <option value="work-item">工作拆解</option>
+      <option value="process-issue">流程问题</option>
+      <option value="system-replacement">系统替代</option>
+    </select>
+    <input id="department" placeholder="部门筛选">
+    <input id="keyword" placeholder="关键词搜索">
+    <button class="primary" onclick="loadTable()">查询</button>
+    <a class="export" href="/api/export">导出Excel</a>
+  </div>
+
+  <div class="table-wrap">
+    <table id="dataTable"></table>
+  </div>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>

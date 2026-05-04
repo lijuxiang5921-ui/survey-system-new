@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>言和客服｜组织调研系统</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Yanhe Survey System</p>
+        <h1>言和客服｜组织调研系统</h1>
+        <p class="sub">岗位、工作、流程、系统替代统一调研。用于组织瘦身、系统开发和降本增效。</p>
+      </div>
+      <a class="linkbtn" href="/admin">后台查看</a>
+    </header>
+
+    <div class="notice">
+      填写要求：必须真实、量化、可追溯。不要写“很多、较忙、经常”等模糊词。
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-target="job">岗位调研</button>
+      <button class="tab" data-target="work">工作拆解</button>
+      <button class="tab" data-target="process">流程问题</button>
+      <button class="tab" data-target="system">系统替代</button>
+    </nav>
+
+    <section id="job" class="panel active">
+      <h2>岗位调研总表</h2>
+      <p class="hint">用于判断岗位保留、合并、优化或系统替代。</p>
+      <form data-api="/api/job-survey">
+        <div class="grid">
+          <input name="department" placeholder="部门 *" required>
+          <input name="position_name" placeholder="岗位名称 *" required>
+          <input name="employee_count" type="number" placeholder="该岗位人数">
+          <input name="direct_leader" placeholder="直属上级">
+          <input name="subordinate_count" type="number" placeholder="下属人数">
+          <input name="position_purpose" placeholder="岗位核心目的（一句话）">
+          <select name="creates_revenue"><option value="">是否直接创造收入</option><option>是</option><option>否</option></select>
+          <select name="customer_impact"><option value="">是否直接影响客户</option><option>高</option><option>中</option><option>低</option></select>
+          <input name="daily_work_1" placeholder="每日核心工作1">
+          <input name="daily_work_2" placeholder="每日核心工作2">
+          <input name="daily_work_3" placeholder="每日核心工作3">
+          <input name="daily_hours" type="number" step="0.5" placeholder="每日工作时长，如8">
+          <input name="daily_volume" placeholder="每日处理量，如200条/天">
+          <input name="core_kpi" placeholder="核心KPI">
+          <input name="kpi_completion" placeholder="KPI完成率，如85%">
+          <select name="duplicate_position"><option value="">是否存在重复岗位</option><option>是</option><option>否</option></select>
+          <select name="replaceability"><option value="">可替代程度</option><option>高</option><option>中</option><option>低</option></select>
+          <input name="main_problem_1" placeholder="主要问题1">
+          <input name="main_problem_2" placeholder="主要问题2">
+          <input name="main_problem_3" placeholder="主要问题3">
+          <select name="problem_score"><option value="">问题评分1-5</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          <select name="suggestion"><option value="">建议处理</option><option>保留</option><option>优化</option><option>合并</option><option>取消</option><option>系统替代</option></select>
+          <input name="submitted_by" placeholder="填报人 *" required>
+          <input name="phone" placeholder="联系方式">
+        </div>
+        <button class="primary" type="submit">提交岗位调研</button>
+      </form>
+    </section>
+
+    <section id="work" class="panel">
+      <h2>工作拆解表</h2>
+      <p class="hint">用于找出耗时高、重复性强、可系统化的工作。</p>
+      <form data-api="/api/work-item">
+        <div class="grid">
+          <input name="department" placeholder="部门 *" required>
+          <input name="position_name" placeholder="岗位名称 *" required>
+          <input name="work_item" placeholder="工作项 *" required>
+          <select name="frequency"><option value="">频率</option><option>每天</option><option>每周</option><option>每月</option></select>
+          <input name="single_minutes" type="number" placeholder="单次耗时(分钟)">
+          <input name="daily_total_minutes" type="number" placeholder="每日总耗时(分钟)">
+          <select name="repetitive"><option value="">是否重复性</option><option>是</option><option>否</option></select>
+          <select name="needs_human_judgement"><option value="">是否需人工判断</option><option>是</option><option>否</option></select>
+          <select name="systemizable"><option value="">是否可系统化</option><option>高</option><option>中</option><option>低</option></select>
+          <select name="depends_on_others"><option value="">是否依赖他人</option><option>是</option><option>否</option></select>
+          <select name="has_waiting"><option value="">是否存在等待</option><option>是</option><option>否</option></select>
+          <select name="has_rework"><option value="">是否返工</option><option>是</option><option>否</option></select>
+          <input name="remark" placeholder="备注">
+          <input name="submitted_by" placeholder="填报人 *" required>
+        </div>
+        <button class="primary" type="submit">提交工作拆解</button>
+      </form>
+    </section>
+
+    <section id="process" class="panel">
+      <h2>流程问题表</h2>
+      <p class="hint">用于发现等待、重复录入、多头审批、无人负责等问题。</p>
+      <form data-api="/api/process-issue">
+        <div class="grid">
+          <input name="department" placeholder="部门 *" required>
+          <input name="process_name" placeholder="流程名称 *" required>
+          <input name="process_step" placeholder="流程步骤 *" required>
+          <input name="involved_positions" placeholder="参与岗位">
+          <input name="step_duration" placeholder="步骤耗时，如10分钟">
+          <select name="has_approval"><option value="">是否有审批</option><option>是</option><option>否</option></select>
+          <input name="approval_levels" type="number" placeholder="审批层级">
+          <select name="has_waiting"><option value="">是否存在等待</option><option>是</option><option>否</option></select>
+          <input name="waiting_time" placeholder="等待时长">
+          <select name="duplicate_entry"><option value="">是否重复录入</option><option>是</option><option>否</option></select>
+          <select name="issue_type"><option value="">问题类型</option><option>等待</option><option>重复</option><option>不清晰</option><option>多头管理</option><option>无人负责</option><option>审批过多</option></select>
+          <select name="severity"><option value="">严重程度1-5</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          <input name="suggestion" placeholder="优化建议">
+          <input name="submitted_by" placeholder="填报人 *" required>
+        </div>
+        <button class="primary" type="submit">提交流程问题</button>
+      </form>
+    </section>
+
+    <section id="system" class="panel">
+      <h2>系统替代表</h2>
+      <p class="hint">用于形成未来系统开发清单。</p>
+      <form data-api="/api/system-replacement">
+        <div class="grid">
+          <input name="department" placeholder="部门 *" required>
+          <input name="position_name" placeholder="岗位名称 *" required>
+          <input name="work_item" placeholder="工作项 *" required>
+          <select name="current_method"><option value="">当前方式</option><option>人工</option><option>Excel</option><option>微信群</option><option>系统</option><option>人工+Excel</option></select>
+          <input name="problem_description" placeholder="问题描述">
+          <select name="automatable"><option value="">是否可自动化</option><option>是</option><option>否</option></select>
+          <select name="automation_priority"><option value="">自动化优先级</option><option>高</option><option>中</option><option>低</option></select>
+          <select name="suggested_module"><option value="">建议系统模块</option><option>分单系统</option><option>排班系统</option><option>客户系统</option><option>质检系统</option><option>数据系统</option><option>SOP流程系统</option><option>AI客服系统</option></select>
+          <input name="estimated_saving" placeholder="预计节省人力，如3人/月">
+          <input name="submitted_by" placeholder="填报人 *" required>
+        </div>
+        <button class="primary" type="submit">提交系统替代</button>
+      </form>
+    </section>
+  </div>
+<script src="/app.js"></script>
+</body>
+</html>
